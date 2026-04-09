@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Quiz 🎯</h2>
+
+<p>Pergunta: Qual linguagem roda no navegador?</p>
+
+<button onclick="responder('a')">Python</button>
+<button onclick="responder('b')">JavaScript</button>
+<button onclick="responder('c')">C++</button>
+
+<p id="resultado"></p>
+
+<button onclick="logout()">Sair</button>
+
+<script>
+// 🔐 proteção (não entra sem login)
+if (localStorage.getItem("logado") !== "true") {
+  window.location.href = "login.html";
+}
+
+function responder(opcao) {
+  if (opcao === 'b') {
+    document.getElementById("resultado").innerText = "✅ Acertou!";
+  } else {
+    document.getElementById("resultado").innerText = "❌ Errou!";
+  }
+}
+
+function logout() {
+  localStorage.removeItem("logado");
+  window.location.href = "login.html";
+}
+</script>
+</body>
+</html>
